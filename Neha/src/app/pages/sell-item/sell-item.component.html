@@ -1,0 +1,208 @@
+<section class="sell-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Sell With Us</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="Consignment" 
+      heading="Consign Your Collection"
+      description="Unlock maximum value from your pre-owned authentic luxury bags, watches, and jewelry."
+      *ngIf="!isSubmitted"
+    ></app-section-header>
+
+    <!-- Normal Form View -->
+    <div class="row g-5" *ngIf="!isSubmitted">
+      <!-- Left Column: Educational Process Roadmap -->
+      <div class="col-lg-5">
+        <div class="glass-panel p-4 position-sticky" style="top: 110px;">
+          <h3 class="h5 text-gold mb-4 luxury-heading">The Consignment Process</h3>
+          
+          <div class="d-flex flex-column gap-4 mb-4">
+            <div class="process-step d-flex gap-3">
+              <div class="step-num-round rounded-circle d-flex align-items-center justify-content-center text-gold font-monospace">1</div>
+              <div>
+                <h4 class="h6 text-ivory mb-1">Submit Online Details</h4>
+                <p class="text-muted small mb-0">Describe the designer item and attach photos of its hallmarks, logos, and conditions.</p>
+              </div>
+            </div>
+
+            <div class="process-step d-flex gap-3">
+              <div class="step-num-round rounded-circle d-flex align-items-center justify-content-center text-gold font-monospace">2</div>
+              <div>
+                <h4 class="h6 text-ivory mb-1">Complimentary Insured Shipping</h4>
+                <p class="text-muted small mb-0">Once approved online, we provide a prepaid, fully insured shipping kit and courier pickup label.</p>
+              </div>
+            </div>
+
+            <div class="process-step d-flex gap-3">
+              <div class="step-num-round rounded-circle d-flex align-items-center justify-content-center text-gold font-monospace">3</div>
+              <div>
+                <h4 class="h6 text-ivory mb-1">Expert Physical Verification</h4>
+                <p class="text-muted small mb-0">Our independent authenticators physically audit structural integrity, stamps, and materials.</p>
+              </div>
+            </div>
+
+            <div class="process-step d-flex gap-3">
+              <div class="step-num-round rounded-circle d-flex align-items-center justify-content-center text-gold font-monospace">4</div>
+              <div>
+                <h4 class="h6 text-ivory mb-1">Fast Escrow Checkout</h4>
+                <p class="text-muted small mb-0">Earn up to 85% payout in cash bank wire transfers or 90% store credit immediately upon verification.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-gold mb-0 small" role="alert">
+            <i class="fa fa-shield-halved me-2"></i>All items are backed by our authentication seal before resale listings.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Submission Form -->
+      <div class="col-lg-7">
+        <div class="glass-panel p-4">
+          <form [formGroup]="consignmentForm" (ngSubmit)="onSubmit()">
+            <h3 class="h5 text-gold mb-4 luxury-heading">Item Information</h3>
+            
+            <div class="row g-3 mb-4">
+              <!-- Brand Selection -->
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Designer Brand</label>
+                <select class="form-select" formControlName="brand">
+                  <option value="">Select Designer</option>
+                  <option *ngFor="let b of brands" [value]="b">{{ b }}</option>
+                </select>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('brand')">Designer brand is required.</span>
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Category Department</label>
+                <select class="form-select" formControlName="category">
+                  <option value="">Select Category</option>
+                  <option *ngFor="let c of categories" [value]="c">{{ c | titlecase }}</option>
+                </select>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('category')">Category is required.</span>
+              </div>
+
+              <!-- Title -->
+              <div class="col-12">
+                <label class="form-label text-muted small text-uppercase mb-2">Item Title</label>
+                <input type="text" class="form-control" placeholder="e.g. Chanel Classic Double Flap Bag Medium" formControlName="title">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('title')">Item title required (min 5 chars).</span>
+              </div>
+
+              <!-- Price -->
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Estimated Original Retail Price ($)</label>
+                <input type="number" class="form-control" placeholder="4800" formControlName="estimatedPrice">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('estimatedPrice')">Estimated price required.</span>
+              </div>
+
+              <!-- Condition -->
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Condition Grade</label>
+                <select class="form-select" formControlName="condition">
+                  <option value="">Select Condition</option>
+                  <option *ngFor="let cond of conditions" [value]="cond">{{ cond }}</option>
+                </select>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('condition')">Condition grade required.</span>
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <label class="form-label text-muted small text-uppercase mb-2">Detailed Condition Description</label>
+                <textarea class="form-control" rows="4" placeholder="Detail any minor surface scuffs, hardware micro-scratches, or card enclosures..." formControlName="description"></textarea>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('description')">Description required (min 20 chars).</span>
+              </div>
+            </div>
+
+            <!-- Upload Photos Box -->
+            <div class="mb-4">
+              <label class="form-label text-muted small text-uppercase mb-2">Upload High Resolution Photos</label>
+              
+              <!-- Drag Area -->
+              <div 
+                class="drag-drop-zone p-4 text-center rounded-3 border-dashed"
+                [class.dragover]="dragOver"
+                (dragover)="onDragOver($event)"
+                (dragleave)="onDragLeave($event)"
+                (drop)="onDrop($event)"
+                (click)="fileInput.click()"
+              >
+                <input 
+                  type="file" 
+                  #fileInput 
+                  class="d-none" 
+                  multiple 
+                  accept="image/*" 
+                  (change)="onFileSelected($event)"
+                >
+                <i class="fa fa-cloud-arrow-up fa-2x mb-3 text-gold"></i>
+                <p class="mb-1 text-ivory small">Drag & Drop images or click to browse</p>
+                <span class="text-muted" style="font-size: 0.75rem;">JPEG, PNG up to 10MB each (Front, Back, Hallmarks recommended)</span>
+              </div>
+
+              <!-- Previews Grid -->
+              <div class="row g-2 mt-3" *ngIf="uploadedImages.length > 0">
+                <div class="col-3 position-relative" *ngFor="let img of uploadedImages; let idx = index">
+                  <div class="preview-img-frame rounded border border-secondary border-opacity-10 overflow-hidden">
+                    <img [src]="img" class="w-100 h-100" style="object-fit: cover;">
+                  </div>
+                  <button 
+                    type="button" 
+                    class="btn-close-preview rounded-circle border-0 d-flex align-items-center justify-content-center bg-danger text-white position-absolute top-0 end-0"
+                    (click)="removeImage(idx); $event.stopPropagation();"
+                  >
+                    <i class="fa fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit buttons -->
+            <button 
+              type="submit" 
+              class="btn btn-luxury w-100 py-3 rounded-pill"
+              [disabled]="isSubmitting"
+            >
+              <span *ngIf="!isSubmitting">Submit Consignment Details</span>
+              <span *ngIf="isSubmitting"><i class="fa fa-spinner fa-spin me-2"></i>Uploading Details...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success View -->
+    <div class="row justify-content-center mt-5" *ngIf="isSubmitted">
+      <div class="col-lg-7">
+        <div class="glass-panel p-5 text-center order-complete-panel position-relative overflow-hidden">
+          <div class="completion-shine"></div>
+          
+          <div class="order-complete-icon rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 bg-warning bg-opacity-10 border border-warning" style="width: 80px; height: 80px;">
+            <i class="fa fa-circle-check fa-2x text-gold"></i>
+          </div>
+
+          <h2 class="display-6 text-gold mb-3 luxury-heading">Application Logged</h2>
+          <p class="text-muted mb-4">Our master authenticators have received your consignment request and will issue an online appraisal valuation report within 24 hours.</p>
+
+          <div class="p-4 bg-white bg-opacity-5 rounded-3 mb-4 text-start font-monospace" style="font-size: 0.85rem;">
+            <p class="text-muted mb-2"><strong class="text-ivory">Inquiry Number:</strong> VC-CONSIGN-{{ Math.floor(Math.random() * 90000) + 10000 }}</p>
+            <p class="text-muted mb-2"><strong class="text-ivory">Status:</strong> Under Review (Awaiting Photo Verification)</p>
+            <p class="text-muted mb-0"><strong class="text-ivory">Response Guarantee:</strong> Next 24 Hours</p>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <button (click)="resetForm()" class="btn btn-luxury px-4">Consign Another Piece</button>
+            <a routerLink="/" class="btn btn-luxury-outline px-4">Return Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

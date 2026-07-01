@@ -1,0 +1,89 @@
+.orders-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Order Item Frame */
+.order-item-img-frame {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background-color: rgba(255, 255, 255, 0.01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-item-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Vertical Timeline details */
+.vertical-timeline {
+  padding-left: 30px;
+}
+
+.timeline-trail {
+  top: 15px;
+  left: 14px;
+  bottom: 15px;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 2;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  background-color: var(--primary-black);
+  border: 2px solid var(--glass-border);
+  color: var(--muted-gray);
+  font-size: 0.75rem;
+  margin-left: -30px;
+  transition: all 0.4s ease;
+}
+
+/* Status colors */
+.timeline-step.completed .step-circle {
+  border-color: var(--gold);
+  color: var(--primary-black);
+  background: var(--gold-gradient);
+  box-shadow: var(--gold-glow);
+}
+
+.timeline-step.active .step-circle {
+  border-color: var(--gold);
+  color: var(--gold);
+  background-color: var(--primary-black);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.timeline-step.active h5 {
+  color: var(--gold) !important;
+}

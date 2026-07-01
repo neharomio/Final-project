@@ -1,0 +1,62 @@
+.sell-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Process roadmap steps */
+.step-num-round {
+  width: 32px;
+  height: 32px;
+  background-color: rgba(212, 175, 55, 0.1);
+  border: 1.5px solid var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Drag drop zone */
+.drag-drop-zone {
+  border: 2px dashed var(--glass-border);
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.01);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.drag-drop-zone:hover, .drag-drop-zone.dragover {
+  border-color: var(--gold);
+  background-color: rgba(212, 175, 55, 0.03);
+}
+
+/* Preview frames */
+.preview-img-frame {
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.btn-close-preview {
+  width: 20px;
+  height: 20px;
+  font-size: 0.6rem;
+  margin-top: -8px;
+  margin-right: -8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}

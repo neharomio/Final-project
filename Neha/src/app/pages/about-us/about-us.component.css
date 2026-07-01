@@ -1,0 +1,48 @@
+.about-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumbs */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Metric typography gradient override */
+.text-transparent-gold {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.metric-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.metric-card:hover {
+  border-color: var(--gold) !important;
+  transform: translateY(-3px);
+}
+
+/* Pillar icon wrapper styling */
+.pillar-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 1.25rem;
+}

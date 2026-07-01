@@ -1,0 +1,70 @@
+<section class="auth-info-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Verification</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="Zero Tolerance" 
+      heading="The Authenticity Pledge"
+      description="Learn about Velvet Couture's rigorous verification standards, handled by independent master authenticators."
+    ></app-section-header>
+
+    <!-- Intro Banner -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="glass-panel p-5 text-center position-relative overflow-hidden mb-4">
+          <div class="auth-shine"></div>
+          <i class="fa fa-shield-halved fa-3x text-gold mb-3"></i>
+          <h2 class="h4 text-ivory mb-3 font-serif">A Multi-Tier Auditing System</h2>
+          <p class="text-muted mb-0 mx-auto" style="max-width: 750px; line-height: 1.7; font-size: 0.95rem;">
+            At Velvet Couture, trust is our core foundation. We refuse to compromise on authenticity. Every piece listed inside our catalog is subjected to physical audits across a strict 6-stage testing framework before it is packaged.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Steps Grid -->
+    <div class="row g-4 justify-content-center mb-5">
+      <div class="col-md-6 col-lg-4" *ngFor="let step of steps">
+        <div class="glass-panel p-4 h-100 step-card">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="step-num font-monospace fw-bold text-gold">{{ step.num }}</span>
+            <div class="step-badge rounded bg-warning bg-opacity-10 text-gold px-2 py-1 small font-monospace" style="font-size: 0.7rem;">Verified</div>
+          </div>
+          <h3 class="h6 text-ivory mb-2 font-serif">{{ step.title }}</h3>
+          <p class="text-muted small mb-0" style="line-height: 1.5;">{{ step.desc }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Pillars -->
+    <div class="row g-4 pt-5 border-top border-secondary border-opacity-10">
+      <div class="col-md-4">
+        <div class="text-center p-4">
+          <i class="fa fa-vault fa-2x text-gold mb-3"></i>
+          <h4 class="h6 text-ivory mb-2 font-serif text-uppercase tracking-wider">Escrow Protection</h4>
+          <p class="text-muted small mb-0" style="line-height: 1.6;">Your funds are held securely in escrow and only disbursed once the item successfully clears physical authentication checks.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4">
+          <i class="fa fa-id-card-clip fa-2x text-gold mb-3"></i>
+          <h4 class="h6 text-ivory mb-2 font-serif text-uppercase tracking-wider">Digital Certificates</h4>
+          <p class="text-muted small mb-0" style="line-height: 1.6;">Every verified designer piece is shipped containing a cryptographic smart card loaded with proof-of-authenticity keys.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4">
+          <i class="fa fa-hand-holding-dollar fa-2x text-gold mb-3"></i>
+          <h4 class="h6 text-ivory mb-2 font-serif text-uppercase tracking-wider">Lifetime Refund Guarantee</h4>
+          <p class="text-muted small mb-0" style="line-height: 1.6;">In the ultra-rare event of replica detection post-purchase, we back our audit with an immediate 100% full financial reimbursement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

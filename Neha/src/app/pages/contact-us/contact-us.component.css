@@ -1,0 +1,29 @@
+.contact-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumbs */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Map Grid Placeholder */
+.map-grid-layer {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.01) 0%, rgba(255, 255, 255, 0.02) 100%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

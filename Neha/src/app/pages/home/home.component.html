@@ -1,0 +1,190 @@
+<!-- Hero Section -->
+<section class="hero-section position-relative d-flex align-items-center justify-content-center text-center overflow-hidden">
+  <!-- Subtle gold glowing decorative lights -->
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  
+  <div class="container position-relative z-2">
+    <div class="row justify-content-center">
+      <div class="col-lg-10 animate-fade-in-up">
+        <span class="text-uppercase text-gold font-monospace tracking-widest d-block mb-3" style="font-size: 0.9rem; letter-spacing: 0.3em;">
+          Exclusive Designer Resale
+        </span>
+        <h1 class="display-3 text-ivory mb-4 fw-normal luxury-heading" style="line-height: 1.1;">
+          Timeless Pieces,<br>
+          <span class="text-transparent-gold fw-bold">Authenticated Luxury</span>
+        </h1>
+        <p class="lead text-muted mx-auto mb-5" style="max-width: 600px; font-size: 1.1rem; line-height: 1.8;">
+          Discover a curated sanctuary of pre-owned couture, handbags, and fine accessories. Hand-selected and verified by master authenticators.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a routerLink="/shop" class="btn btn-luxury">Shop Collection</a>
+          <a routerLink="/sell-item" class="btn btn-luxury-outline">Sell an Item</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section py-5">
+  <div class="container">
+    <app-section-header 
+      eyebrow="Curated Departments" 
+      heading="Shop By Department"
+      description="Browse our hand-selected categories of certified designer fashion items.">
+    </app-section-header>
+    
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2" *ngFor="let cat of categories">
+        <a [routerLink]="['/shop']" [queryParams]="{ category: cat.slug }" class="category-card d-block text-center text-decoration-none">
+          <div class="category-img-wrapper position-relative mb-3">
+            <img [src]="cat.image" [alt]="cat.name" class="category-img">
+            <div class="category-overlay">
+              <i [class]="'fa ' + cat.icon + ' fa-2x text-gold'"></i>
+            </div>
+          </div>
+          <h3 class="category-name h6 text-ivory">{{ cat.name }}</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="featured-section py-5 bg-charcoal position-relative">
+  <!-- Glowing decorative orbs -->
+  <div class="glow-orb glow-orb-3"></div>
+  
+  <div class="container position-relative z-1">
+    <app-section-header 
+      eyebrow="The Edit" 
+      heading="Featured Resale Finds"
+      description="Explore our weekly drop of pristine and authentic designer releases.">
+    </app-section-header>
+
+    <!-- Loading Skeleton Grid -->
+    <div class="row g-4" *ngIf="isLoading">
+      <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let i of [1,2,3,4,5,6,7,8]">
+        <div class="card product-card h-100 p-0" style="min-height: 400px;">
+          <div class="skeleton-pulse w-100" style="height: 240px; border-radius: 20px 20px 0 0;"></div>
+          <div class="card-body p-4">
+            <div class="skeleton-pulse mb-3" style="height: 15px; width: 40%; border-radius: 4px;"></div>
+            <div class="skeleton-pulse mb-2" style="height: 20px; width: 85%; border-radius: 4px;"></div>
+            <div class="skeleton-pulse mb-4" style="height: 15px; width: 60%; border-radius: 4px;"></div>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <div class="skeleton-pulse" style="height: 25px; width: 30%; border-radius: 4px;"></div>
+              <div class="skeleton-pulse" style="height: 35px; width: 35%; border-radius: 20px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Products Grid -->
+    <div class="row g-4" *ngIf="!isLoading">
+      <div class="col-lg-3 col-md-6 col-sm-6" *ngFor="let product of featuredProducts">
+        <app-product-card [product]="product"></app-product-card>
+      </div>
+    </div>
+    
+    <div class="text-center mt-5" *ngIf="!isLoading">
+      <a routerLink="/shop" class="btn btn-luxury-outline px-5">View All Couture</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="benefits-section py-5">
+  <div class="container">
+    <app-section-header 
+      eyebrow="The Velvet Promise" 
+      heading="Why Velvet Couture?"
+      description="We redefine the resale experience through unmatched authenticity, premium circular trade, and luxury service.">
+    </app-section-header>
+
+    <div class="row g-4 text-center justify-content-center">
+      <!-- Benefit 1 -->
+      <div class="col-md-4">
+        <div class="benefit-card glass-panel h-100">
+          <div class="benefit-icon-wrapper mb-4">
+            <i class="fa fa-shield-halved fa-2x text-gold"></i>
+          </div>
+          <h3 class="h5 text-ivory mb-3 luxury-heading">100% Certified Authentic</h3>
+          <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+            Every single garment, bag, and jewelry piece undergoes a multi-point physical verification protocol by our expert authenticators.
+          </p>
+        </div>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="col-md-4">
+        <div class="benefit-card glass-panel h-100">
+          <div class="benefit-icon-wrapper mb-4">
+            <i class="fa fa-truck-fast fa-2x text-gold"></i>
+          </div>
+          <h3 class="h5 text-ivory mb-3 luxury-heading">Complimentary Insured Shipping</h3>
+          <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+            All purchases above $500 are dispatched with complimentary, fully-insured signature-required priority transport.
+          </p>
+        </div>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="col-md-4">
+        <div class="benefit-card glass-panel h-100">
+          <div class="benefit-icon-wrapper mb-4">
+            <i class="fa fa-leaf fa-2x text-gold"></i>
+          </div>
+          <h3 class="h5 text-ivory mb-3 luxury-heading">Circular Sustainability</h3>
+          <p class="text-muted" style="font-size: 0.9rem; line-height: 1.6;">
+            By giving high-fashion items a secondary lifespan, we conserve valuable raw materials and carbon emissions, championing zero waste.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section py-5 bg-charcoal position-relative overflow-hidden">
+  <div class="glow-orb glow-orb-4"></div>
+  
+  <div class="container position-relative z-1">
+    <app-section-header 
+      eyebrow="Collector Voices" 
+      heading="What Our Clients Say">
+    </app-section-header>
+
+    <div class="row g-4">
+      <div class="col-md-4" *ngFor="let t of testimonials">
+        <div class="testimonial-card glass-panel h-100 p-4 position-relative">
+          <i class="fa fa-quote-left text-gold position-absolute opacity-10" style="top: 20px; left: 20px; font-size: 3rem;"></i>
+          <p class="text-ivory fst-italic mb-4" style="font-size: 0.95rem; line-height: 1.7; position: relative; z-index: 2;">
+            "{{ t.quote }}"
+          </p>
+          <div class="mt-auto">
+            <h4 class="h6 text-gold mb-1 fw-bold" style="letter-spacing: 0.05em;">{{ t.author }}</h4>
+            <span class="text-muted" style="font-size: 0.8rem;">{{ t.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call To Action Banner -->
+<section class="cta-banner py-5 position-relative overflow-hidden">
+  <div class="cta-overlay position-absolute top-0 start-0 w-100 h-100 bg-black opacity-75"></div>
+  <div class="container position-relative z-1 text-center py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="display-5 text-ivory mb-3 luxury-heading">Have Designer Items to Consign?</h2>
+        <p class="lead text-muted mb-4" style="font-size: 1.05rem; line-height: 1.7;">
+          Unlock the value of your wardrobe. Sell directly or consign with Velvet Couture and receive up to 85% commission return on your luxury pieces.
+        </p>
+        <a routerLink="/sell-item" class="btn btn-luxury px-5 py-3">Submit Your Item</a>
+      </div>
+    </div>
+  </div>
+</section>

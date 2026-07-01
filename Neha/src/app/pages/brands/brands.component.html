@@ -1,0 +1,66 @@
+<section class="brands-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Designers</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="The Director" 
+      heading="Curated Designer Directory"
+      description="Discover our authorized lists of global luxury labels and house archives.">
+    </app-section-header>
+
+    <!-- Alphabet Filter Row -->
+    <div class="row mb-5 justify-content-center">
+      <div class="col-lg-10">
+        <div class="alphabet-row d-flex flex-wrap justify-content-center gap-2 py-3 border-top border-bottom border-secondary border-opacity-10">
+          <button 
+            type="button" 
+            class="btn btn-letter font-monospace text-uppercase" 
+            [class.active]="selectedLetter === letter"
+            *ngFor="let letter of alphabet"
+            (click)="filterLetter(letter)"
+          >
+            {{ letter }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brands Grid -->
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4 animate-fade-in-up" *ngFor="let brand of filteredBrands">
+        <div class="glass-panel p-0 brand-card h-100 overflow-hidden d-flex flex-column">
+          <!-- Card Image Cover -->
+          <div class="brand-img-wrapper position-relative overflow-hidden" style="height: 180px;">
+            <img [src]="brand.image" [alt]="brand.name" class="brand-img w-100 h-100">
+            <div class="brand-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-black bg-opacity-40">
+              <span class="h3 text-gold text-uppercase tracking-widest font-serif mb-0">{{ brand.name }}</span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+            <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">{{ brand.description }}</p>
+            <a 
+              [routerLink]="['/shop']" 
+              [queryParams]="{ brand: brand.name }" 
+              class="btn btn-luxury-outline rounded-pill w-100 mt-auto"
+            >
+              Explore Collection
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state if search yields zero -->
+      <div class="col-12 text-center text-muted py-5" *ngIf="filteredBrands.length === 0">
+        <p class="mb-0">No designer houses starting with "{{ selectedLetter }}" currently available.</p>
+      </div>
+    </div>
+  </div>
+</section>

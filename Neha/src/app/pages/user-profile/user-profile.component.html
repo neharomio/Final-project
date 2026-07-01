@@ -1,0 +1,198 @@
+<section class="profile-section py-5" *ngIf="currentUser">
+  <div class="container">
+    <app-section-header 
+      eyebrow="My Account" 
+      heading="Welcome back, {{ currentUser.name.split(' ')[0] }}"
+    ></app-section-header>
+
+    <!-- Notification Alerts -->
+    <div class="row justify-content-center mb-4" *ngIf="successMsg || errorMsg">
+      <div class="col-lg-10">
+        <div class="alert alert-success font-monospace small" role="alert" *ngIf="successMsg">
+          <i class="fa fa-circle-check me-2"></i>{{ successMsg }}
+        </div>
+        <div class="alert alert-danger font-monospace small" role="alert" *ngIf="errorMsg">
+          <i class="fa fa-circle-exclamation me-2"></i>{{ errorMsg }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout Grid -->
+    <div class="row g-5">
+      <!-- Left Column: User Card & Navigation -->
+      <div class="col-lg-4">
+        <!-- Avatar card -->
+        <div class="glass-panel p-4 text-center mb-4">
+          <div class="user-avatar rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 text-dark fw-bold font-serif">
+            {{ currentUser.name.slice(0, 2).toUpperCase() }}
+          </div>
+          <h2 class="h5 text-ivory mb-1 fw-bold">{{ currentUser.name }}</h2>
+          <span class="text-gold font-monospace small mb-4 d-block">{{ currentUser.email }}</span>
+          
+          <button class="btn btn-luxury-outline w-100 rounded-pill py-2" (click)="logout()">
+            <i class="fa fa-arrow-right-from-bracket me-2"></i>Sign Out
+          </button>
+        </div>
+
+        <!-- Secondary Navigation -->
+        <div class="glass-panel p-3 d-flex flex-column gap-2">
+          <a routerLink="/orders" class="nav-link-luxury d-flex align-items-center justify-content-between p-3 rounded">
+            <span><i class="fa fa-clock-rotate-left me-3 text-gold"></i>Order History</span>
+            <i class="fa fa-chevron-right text-muted small"></i>
+          </a>
+          <a routerLink="/wishlist" class="nav-link-luxury d-flex align-items-center justify-content-between p-3 rounded">
+            <span><i class="fa fa-heart me-3 text-gold"></i>Saved Wishlist</span>
+            <i class="fa fa-chevron-right text-muted small"></i>
+          </a>
+          <a routerLink="/cart" class="nav-link-luxury d-flex align-items-center justify-content-between p-3 rounded">
+            <span><i class="fa fa-shopping-bag me-3 text-gold"></i>Boutique Cart</span>
+            <i class="fa fa-chevron-right text-muted small"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Detail Forms & Recent Activity -->
+      <div class="col-lg-8">
+        <!-- Profile details card -->
+        <div class="glass-panel p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="h5 text-gold mb-0 luxury-heading">Profile Details</h3>
+            <button class="btn btn-sm btn-luxury-outline rounded-pill px-3" (click)="toggleEdit()" *ngIf="!isEditing">
+              Edit Profile
+            </button>
+          </div>
+
+          <!-- DISPLAY MODE -->
+          <div *ngIf="!isEditing">
+            <div class="row g-3" style="font-size: 0.95rem;">
+              <div class="col-sm-6">
+                <span class="text-muted small d-block mb-1">Full Name</span>
+                <span class="text-ivory">{{ currentUser.name }}</span>
+              </div>
+              <div class="col-sm-6">
+                <span class="text-muted small d-block mb-1">Email Address</span>
+                <span class="text-ivory">{{ currentUser.email }}</span>
+              </div>
+              <div class="col-12">
+                <span class="text-muted small d-block mb-1">Shipping Address</span>
+                <span class="text-ivory" *ngIf="currentUser.address">
+                  {{ currentUser.address }}, {{ currentUser.city }}, {{ currentUser.postalCode }}, {{ currentUser.country }}
+                </span>
+                <span class="text-muted fst-italic" *ngIf="!currentUser.address">
+                  No default shipping address specified. Update your profile.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDIT MODE -->
+          <form [formGroup]="profileForm" (ngSubmit)="onProfileSubmit()" *ngIf="isEditing">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Full Name</label>
+                <input type="text" class="form-control" formControlName="name">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalidProfile('name')">Name is required.</span>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Email Address</label>
+                <input type="email" class="form-control" formControlName="email">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalidProfile('email')">Please enter a valid email.</span>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted small text-uppercase mb-2">Street Address</label>
+                <input type="text" class="form-control" formControlName="address">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">City</label>
+                <input type="text" class="form-control" formControlName="city">
+              </div>
+
+              <div class="col-md-3">
+                <label class="form-label text-muted small text-uppercase mb-2">Zip Code</label>
+                <input type="text" class="form-control" formControlName="postalCode">
+              </div>
+
+              <div class="col-md-3">
+                <label class="form-label text-muted small text-uppercase mb-2">Country</label>
+                <input type="text" class="form-control" formControlName="country">
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button type="button" class="btn btn-luxury-outline px-4" (click)="toggleEdit()">Cancel</button>
+              <button type="submit" class="btn btn-luxury px-4">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change password card -->
+        <div class="glass-panel p-4 mb-4">
+          <h3 class="h5 text-gold mb-4 luxury-heading">Change Password</h3>
+          <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label text-muted small text-uppercase mb-2">Current Password</label>
+                <input type="password" class="form-control" formControlName="currentPassword">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalidPassword('currentPassword')">Current password required.</span>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label text-muted small text-uppercase mb-2">New Password</label>
+                <input type="password" class="form-control" formControlName="newPassword">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalidPassword('newPassword')">At least 6 characters.</span>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label text-muted small text-uppercase mb-2">Confirm New Password</label>
+                <input type="password" class="form-control" formControlName="confirmNewPassword">
+                <span class="text-danger small mt-1 d-block" *ngIf="passwordForm.hasError('mismatch') && (passwordForm.get('confirmNewPassword')?.touched || passwordForm.get('confirmNewPassword')?.dirty)">
+                  Passwords do not match.
+                </span>
+              </div>
+            </div>
+
+            <div class="text-end mt-4">
+              <button type="submit" class="btn btn-luxury px-4">Update Password</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Recent orders card -->
+        <div class="glass-panel p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="h5 text-gold mb-0 luxury-heading">Recent Purchases</h3>
+            <a routerLink="/orders" class="text-gold small text-decoration-none font-monospace" *ngIf="recentOrders.length > 0">
+              View All Orders
+            </a>
+          </div>
+
+          <!-- Order lists -->
+          <div class="recent-orders-list d-flex flex-column gap-3" *ngIf="recentOrders.length > 0">
+            <div class="p-3 bg-white bg-opacity-5 rounded-3 d-flex align-items-center justify-content-between" *ngFor="let order of recentOrders">
+              <div>
+                <span class="text-gold font-monospace small d-block mb-1">{{ order.id }}</span>
+                <span class="text-muted small">{{ order.date | date:'mediumDate' }} &bull; {{ order.items.length }} Items</span>
+              </div>
+              <div class="text-end">
+                <span class="badge rounded-pill bg-warning text-dark font-monospace text-uppercase d-block mb-1" style="font-size: 0.75rem;">
+                  {{ order.status }}
+                </span>
+                <span class="text-ivory font-monospace small fw-bold">{{ order.total | currency }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- No orders empty view -->
+          <div class="text-center py-4 text-muted" *ngIf="recentOrders.length === 0">
+            <i class="fa fa-bag-shopping fa-2x mb-3 text-gold opacity-25"></i>
+            <p class="mb-0 small">No order history found. Start exploring the Couture collection!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

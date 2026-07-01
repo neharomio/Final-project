@@ -1,0 +1,104 @@
+.shop-section {
+  padding: 40px 0 80px 0;
+  background-color: var(--primary-black);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Badge luxury */
+.badge-luxury {
+  background-color: rgba(212, 175, 55, 0.08);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* Selector custom styling */
+.select-luxury {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--ivory) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 2rem 0.5rem 1rem !important;
+  font-size: 0.9rem;
+}
+
+.select-luxury:focus {
+  border-color: var(--gold) !important;
+  box-shadow: none !important;
+}
+
+.style-select-wrapper {
+  position: relative;
+}
+
+/* Custom Checkbox/Radio styling */
+.form-check-input {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: var(--glass-border);
+}
+
+.form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+
+.form-check-input:focus {
+  box-shadow: none;
+  border-color: var(--gold);
+}
+
+/* Form Controls overrides */
+.form-control {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--ivory) !important;
+  border-radius: 8px !important;
+}
+
+.form-control:focus {
+  border-color: var(--gold) !important;
+  box-shadow: none !important;
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+.form-select {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  color: var(--ivory);
+  border-radius: 8px;
+}
+
+.form-select:focus {
+  border-color: var(--gold);
+  box-shadow: none;
+}
+
+/* Offcanvas custom overrides */
+.offcanvas {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  border-right: 1px solid var(--glass-border);
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid var(--glass-border);
+}

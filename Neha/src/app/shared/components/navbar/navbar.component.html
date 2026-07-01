@@ -1,0 +1,94 @@
+<nav class="navbar navbar-expand-lg fixed-top luxury-navbar" [class.scrolled]="isScrolled">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand luxury-logo" routerLink="/">
+      VELVET <span class="text-gold">COUTURE</span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button 
+      class="navbar-toggler border-0" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#navbarContent" 
+      aria-controls="navbarContent" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation"
+    >
+      <i class="fa fa-bars text-ivory"></i>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMobileMenu()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/shop" routerLinkActive="active" (click)="closeMobileMenu()">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/brands" routerLinkActive="active" (click)="closeMobileMenu()">Brands</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/sell-item" routerLinkActive="active" (click)="closeMobileMenu()">Sell an Item</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Action Icons (Wishlist, Cart, Profile) -->
+      <div class="d-flex align-items-center gap-3 actions-container">
+        <!-- Theme Toggle -->
+        <button 
+          type="button" 
+          class="btn btn-theme-toggle action-icon-link border-0 bg-transparent p-0" 
+          (click)="toggleTheme()"
+          aria-label="Toggle Theme"
+          style="font-size: 1.15rem; transition: transform 0.3s ease;"
+          onmouseover="this.style.transform='rotate(20deg)'"
+          onmouseout="this.style.transform='rotate(0deg)'"
+        >
+          <i class="fa" [class.fa-sun]="isLightTheme$ | async" [class.fa-moon]="!(isLightTheme$ | async)"></i>
+        </button>
+
+        <!-- Wishlist -->
+        <a routerLink="/wishlist" class="action-icon-link position-relative" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span *ngIf="(wishlistCount$ | async) as count" class="badge-count">{{ count }}</span>
+        </a>
+
+        <!-- Cart -->
+        <a routerLink="/cart" class="action-icon-link position-relative me-1" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i>
+          <span *ngIf="(cartCount$ | async) as count" class="badge-count">{{ count }}</span>
+        </a>
+
+        <!-- Auth -->
+        <ng-container *ngIf="isLoggedIn$ | async; else loginBtn">
+          <div class="dropdown">
+            <button class="btn btn-profile dropdown-toggle d-flex align-items-center gap-2" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-regular fa-user text-gold"></i>
+              <span class="d-none d-md-inline text-ivory text-truncate" style="max-width: 100px;">{{ (currentUser$ | async)?.name }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end border border-secondary border-opacity-25" aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item py-2" routerLink="/profile" (click)="closeMobileMenu()"><i class="fa-regular fa-circle-user me-2 text-gold"></i>My Profile</a></li>
+              <li><a class="dropdown-item py-2" routerLink="/orders" (click)="closeMobileMenu()"><i class="fa-regular fa-receipt me-2 text-gold"></i>My Orders</a></li>
+              <li><hr class="dropdown-divider border-secondary border-opacity-25"></li>
+              <li><button class="dropdown-item py-2 text-danger" (click)="logout()"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</button></li>
+            </ul>
+          </div>
+        </ng-container>
+        <ng-template #loginBtn>
+          <a routerLink="/login" class="btn btn-luxury-login" (click)="closeMobileMenu()">
+            <i class="fa-regular fa-user me-2"></i>Sign In
+          </a>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</nav>

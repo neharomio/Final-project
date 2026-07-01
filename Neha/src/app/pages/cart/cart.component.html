@@ -1,0 +1,159 @@
+<section class="cart-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Boutique Cart</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="Shopping Bag" 
+      heading="Your Boutique Cart"
+      description="Review items added for purchase. Each piece represents a unique authenticated release.">
+    </app-section-header>
+
+    <!-- Split-Screen layout -->
+    <div class="row g-5" *ngIf="cartItems.length > 0">
+      <!-- Left Column: Item List -->
+      <div class="col-lg-8">
+        <div class="cart-items-wrapper d-flex flex-column gap-3">
+          <div class="cart-item-card glass-panel p-4 d-flex align-items-center" *ngFor="let item of cartItems">
+            <!-- Thumbnail -->
+            <div class="cart-item-img-frame me-4 flex-shrink-0">
+              <img [src]="item.product.thumbnail" [alt]="item.product.title" class="cart-item-img">
+            </div>
+            
+            <!-- Metadata details -->
+            <div class="cart-item-meta flex-grow-1">
+              <span class="text-gold font-monospace small text-uppercase d-block mb-1">{{ item.product.brand }}</span>
+              <h3 class="h6 text-ivory mb-1 fw-bold">
+                <a [routerLink]="['/product', item.product.id]" class="text-decoration-none text-ivory hover-gold">
+                  {{ item.product.title }}
+                </a>
+              </h3>
+              <p class="text-muted small mb-0">Grade: {{ item.product.condition }}</p>
+            </div>
+
+            <!-- Quantity Counter -->
+            <div class="quantity-counter d-flex align-items-center border border-secondary border-opacity-10 rounded-pill px-3 py-1 me-4">
+              <button class="btn btn-qty-sm p-0 text-muted" (click)="updateQuantity(item.product.id, item.quantity - 1)" aria-label="Decrease quantity">
+                <i class="fa fa-minus"></i>
+              </button>
+              <span class="px-3 font-monospace text-ivory" style="font-size: 0.9rem;">{{ item.quantity }}</span>
+              <button class="btn btn-qty-sm p-0 text-muted" (click)="updateQuantity(item.product.id, item.quantity + 1)" aria-label="Increase quantity">
+                <i class="fa fa-plus"></i>
+              </button>
+            </div>
+
+            <!-- Price -->
+            <div class="cart-item-price font-monospace text-gold fw-bold me-4" style="min-width: 90px; text-align: right;">
+              {{ (item.product.price * item.quantity) | currency }}
+            </div>
+
+            <!-- Remove Button -->
+            <button class="btn-remove-item p-0 border-0 bg-transparent text-muted" (click)="removeItem(item.product.id)" aria-label="Remove item">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick back-to-shop link -->
+        <div class="mt-4">
+          <a routerLink="/shop" class="text-gold text-decoration-none font-monospace small">
+            <i class="fa fa-chevron-left me-1"></i>Continue Shopping
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Summary Panel -->
+      <div class="col-lg-4">
+        <div class="glass-panel p-4 position-sticky" style="top: 110px;">
+          <h2 class="h5 text-gold mb-4 luxury-heading">Order Summary</h2>
+
+          <!-- Promo Code Box -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Promo Code</label>
+            <div class="input-group">
+              <input 
+                type="text" 
+                class="form-control promo-input" 
+                placeholder="VELVET10" 
+                [(ngModel)]="promoCode"
+                [disabled]="promoDiscount > 0"
+              >
+              <button 
+                class="btn btn-luxury-outline px-3" 
+                type="button" 
+                (click)="applyPromo()"
+                [disabled]="promoDiscount > 0"
+              >
+                Apply
+              </button>
+            </div>
+            <!-- Promo Messages -->
+            <span *ngIf="promoSuccess" class="text-success small d-block mt-2 font-monospace">
+              <i class="fa fa-circle-check me-1"></i>{{ promoSuccess }}
+            </span>
+            <span *ngIf="promoError" class="text-danger small d-block mt-2 font-monospace">
+              <i class="fa fa-circle-exclamation me-1"></i>{{ promoError }}
+            </span>
+          </div>
+
+          <!-- Summary rows -->
+          <div class="d-flex flex-column gap-3 mb-4 border-bottom border-secondary border-opacity-10 pb-4" style="font-size: 0.9rem;">
+            <!-- Subtotal -->
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Subtotal</span>
+              <span class="text-ivory font-monospace">{{ getSubtotal() | currency }}</span>
+            </div>
+            <!-- Discount -->
+            <div class="d-flex justify-content-between text-success" *ngIf="promoDiscount > 0">
+              <span>Promo Discount ({{ promoDiscount }}%)</span>
+              <span class="font-monospace">-{{ getDiscountAmount() | currency }}</span>
+            </div>
+            <!-- Shipping -->
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Boutique Shipping</span>
+              <span class="text-ivory font-monospace" *ngIf="getShippingEstimate() > 0">
+                {{ getShippingEstimate() | currency }}
+              </span>
+              <span class="text-gold font-monospace fw-bold text-uppercase" *ngIf="getShippingEstimate() === 0" style="font-size: 0.8rem;">
+                Free Delivery
+              </span>
+            </div>
+            <!-- Tax -->
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Estimated Tax (8.25%)</span>
+              <span class="text-ivory font-monospace">{{ getTaxEstimate() | currency }}</span>
+            </div>
+          </div>
+
+          <!-- Total row -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <span class="text-ivory fw-bold h6 mb-0 text-uppercase tracking-wider">Total</span>
+            <span class="text-gold font-monospace h4 mb-0 fw-bold">{{ getTotal() | currency }}</span>
+          </div>
+
+          <!-- Proceed button -->
+          <a routerLink="/checkout" class="btn btn-luxury w-100 py-3 rounded-pill">
+            Proceed to Checkout
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="cartItems.length === 0">
+      <app-empty-state
+        icon="fa-shopping-bag"
+        title="Your Cart is Empty"
+        message="You haven't added any luxury designer finds to your shopping bag yet."
+        buttonText="Explore The Catalog"
+        buttonLink="/shop"
+      >
+      </app-empty-state>
+    </div>
+  </div>
+</section>

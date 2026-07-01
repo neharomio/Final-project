@@ -1,0 +1,44 @@
+<section class="wishlist-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Wishlist</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="My Collection" 
+      heading="Your Cherished Selections"
+      description="Review and manage your saved authentic luxury pieces.">
+    </app-section-header>
+
+    <!-- Wishlist items grid -->
+    <div class="row g-4" *ngIf="wishlistItems.length > 0">
+      <div class="col-lg-3 col-md-6 col-sm-6 animate-fade-in" *ngFor="let item of wishlistItems">
+        <div class="wishlist-card-wrapper position-relative">
+          <app-product-card [product]="item"></app-product-card>
+          <!-- Additional Move to Cart Control -->
+          <div class="text-center mt-2">
+            <button class="btn btn-link text-gold font-monospace text-uppercase" style="font-size: 0.75rem; text-decoration: none;" (click)="moveToCart(item)">
+              <i class="fa fa-shopping-bag me-1"></i>Move to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="wishlistItems.length === 0">
+      <app-empty-state
+        icon="fa-heart"
+        title="Your Wishlist is Empty"
+        message="Browse the Couture Catalog and save your favorite designer releases for later."
+        buttonText="Explore the Catalog"
+        buttonLink="/shop"
+      >
+      </app-empty-state>
+    </div>
+  </div>
+</section>

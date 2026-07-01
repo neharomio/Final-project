@@ -1,0 +1,63 @@
+.brands-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Alphabet letter buttons */
+.btn-letter {
+  background: none;
+  border: none;
+  color: var(--muted-gray);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.btn-letter:hover {
+  color: var(--gold);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.btn-letter.active {
+  color: var(--primary-black);
+  background: var(--gold-gradient);
+  box-shadow: var(--gold-glow);
+}
+
+/* Brand Card Cover zoom effects */
+.brand-card {
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid var(--glass-border) !important;
+}
+
+.brand-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold) !important;
+}
+
+.brand-img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.brand-card:hover .brand-img {
+  transform: scale(1.08);
+}

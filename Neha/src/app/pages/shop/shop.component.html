@@ -1,0 +1,249 @@
+<section class="shop-section">
+  <div class="container">
+    <!-- Breadcrumb & Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <nav aria-label="breadcrumb" class="mb-2">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+            <li class="breadcrumb-item active text-muted" aria-current="page">Shop</li>
+          </ol>
+        </nav>
+        <h1 class="display-5 text-ivory luxury-heading">The Couture Catalog</h1>
+        <p class="text-muted mb-0">Browse our authenticated collection of pre-owned luxury designer releases.</p>
+      </div>
+    </div>
+
+    <!-- Active Filter Chips & Sort Controls -->
+    <div class="row align-items-center g-3 mb-4 py-3 border-top border-bottom border-secondary border-opacity-10">
+      <div class="col-lg-8 col-md-7">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="text-muted me-2" style="font-size: 0.85rem;" *ngIf="selectedCategory || selectedBrand || selectedCondition || minPrice !== null || maxPrice !== null">
+            Active Filters:
+          </span>
+          <!-- Category Chip -->
+          <span class="badge badge-luxury d-inline-flex align-items-center gap-2 py-2 px-3" *ngIf="selectedCategory">
+            Category: {{ selectedCategory.replace('-', ' ') }}
+            <button class="btn-close btn-close-white" style="font-size: 0.5rem;" (click)="removeCategoryFilter()" aria-label="Remove category filter"></button>
+          </span>
+          <!-- Brand Chip -->
+          <span class="badge badge-luxury d-inline-flex align-items-center gap-2 py-2 px-3" *ngIf="selectedBrand">
+            Brand: {{ selectedBrand }}
+            <button class="btn-close btn-close-white" style="font-size: 0.5rem;" (click)="removeBrandFilter()" aria-label="Remove brand filter"></button>
+          </span>
+          <!-- Condition Chip -->
+          <span class="badge badge-luxury d-inline-flex align-items-center gap-2 py-2 px-3" *ngIf="selectedCondition">
+            Condition: {{ selectedCondition }}
+            <button class="btn-close btn-close-white" style="font-size: 0.5rem;" (click)="removeConditionFilter()" aria-label="Remove condition filter"></button>
+          </span>
+          <!-- Price Chip -->
+          <span class="badge badge-luxury d-inline-flex align-items-center gap-2 py-2 px-3" *ngIf="minPrice !== null || maxPrice !== null">
+            Price: {{ minPrice ? '$' + minPrice : '$0' }} - {{ maxPrice ? '$' + maxPrice : '∞' }}
+            <button class="btn-close btn-close-white" style="font-size: 0.5rem;" (click)="removePriceFilter()" aria-label="Remove price filter"></button>
+          </span>
+          
+          <button class="btn btn-link text-gold font-monospace p-0 ms-2" style="font-size: 0.8rem; text-decoration: none;" (click)="clearFilters()" *ngIf="selectedCategory || selectedBrand || selectedCondition || minPrice !== null || maxPrice !== null">
+            Clear All
+          </button>
+        </div>
+      </div>
+      
+      <div class="col-lg-4 col-md-5">
+        <div class="d-flex align-items-center justify-content-md-end gap-3">
+          <button class="btn btn-luxury-outline d-lg-none d-flex align-items-center gap-2 py-2 px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtersOffcanvas" aria-controls="filtersOffcanvas">
+            <i class="fa fa-sliders"></i> Filters
+          </button>
+          
+          <div class="d-flex align-items-center gap-2 w-100 style-select-wrapper" style="max-width: 250px;">
+            <label for="sortBy" class="text-muted text-nowrap mb-0" style="font-size: 0.85rem;">Sort By:</label>
+            <select id="sortBy" class="form-select select-luxury" [(ngModel)]="sortBy" (change)="applyFilters()">
+              <option value="featured">Featured Drops</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Client Rating</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid Content -->
+    <div class="row g-4">
+      <!-- Desktop Filters Sidebar (Left Column) -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="glass-panel p-4 position-sticky" style="top: 110px; z-index: 10;">
+          <h2 class="h5 text-gold mb-4 luxury-heading">Filter Collection</h2>
+          
+          <!-- Search Bar -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Search Catalog</label>
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Search brands, items..." [(ngModel)]="searchQuery" (input)="applyFilters()">
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Departments</label>
+            <div class="d-flex flex-column gap-2 overflow-auto" style="max-height: 180px;">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="categoryGroup" id="cat-all" value="" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+                <label class="form-check-label text-ivory" for="cat-all">All Departments</label>
+              </div>
+              <div class="form-check" *ngFor="let cat of categories; let i = index">
+                <input class="form-check-input" type="radio" name="categoryGroup" [id]="'cat-' + i" [value]="cat" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+                <label class="form-check-label text-ivory text-capitalize" [for]="'cat-' + i">{{ cat.replace('-', ' ') }}</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Selection -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Designer Brand</label>
+            <select class="form-select" [(ngModel)]="selectedBrand" (change)="applyFilters()">
+              <option value="">All Designers</option>
+              <option *ngFor="let b of brands" [value]="b">{{ b }}</option>
+            </select>
+          </div>
+
+          <!-- Condition Selection -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Condition Grade</label>
+            <div class="d-flex flex-column gap-2">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="conditionGroup" id="cond-all" value="" [(ngModel)]="selectedCondition" (change)="applyFilters()">
+                <label class="form-check-label text-ivory" for="cond-all">All Grades</label>
+              </div>
+              <div class="form-check" *ngFor="let cond of conditions; let i = index">
+                <input class="form-check-input" type="radio" name="conditionGroup" [id]="'cond-' + i" [value]="cond" [(ngModel)]="selectedCondition" (change)="applyFilters()">
+                <label class="form-check-label text-ivory" [for]="'cond-' + i">{{ cond }}</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Range Selection -->
+          <div class="mb-4">
+            <label class="form-label text-muted small text-uppercase fw-bold mb-2">Price Range ($)</label>
+            <div class="d-flex align-items-center gap-2">
+              <input type="number" class="form-control text-center p-2" placeholder="Min" [(ngModel)]="minPrice" (input)="applyFilters()">
+              <span class="text-muted">-</span>
+              <input type="number" class="form-control text-center p-2" placeholder="Max" [(ngModel)]="maxPrice" (input)="applyFilters()">
+            </div>
+          </div>
+
+          <!-- Clear Filters -->
+          <button class="btn btn-luxury-outline w-100 mt-2" (click)="clearFilters()">Reset Filters</button>
+        </div>
+      </aside>
+
+      <!-- Products Grid Area -->
+      <main class="col-lg-9">
+        <!-- Loading State -->
+        <div class="row g-4" *ngIf="isLoading">
+          <div class="col-md-6 col-lg-4" *ngFor="let i of [1,2,3,4,5,6]">
+            <div class="card product-card p-0" style="min-height: 400px;">
+              <div class="skeleton-pulse w-100" style="height: 240px; border-radius: 20px 20px 0 0;"></div>
+              <div class="card-body p-4">
+                <div class="skeleton-pulse mb-3" style="height: 15px; width: 40%; border-radius: 4px;"></div>
+                <div class="skeleton-pulse mb-2" style="height: 20px; width: 85%; border-radius: 4px;"></div>
+                <div class="skeleton-pulse mb-4" style="height: 15px; width: 60%; border-radius: 4px;"></div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="skeleton-pulse" style="height: 25px; width: 30%; border-radius: 4px;"></div>
+                  <div class="skeleton-pulse" style="height: 35px; width: 35%; border-radius: 20px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Products -->
+        <div class="row g-4" *ngIf="!isLoading && filteredProducts.length > 0">
+          <div class="col-md-6 col-lg-4" *ngFor="let p of filteredProducts">
+            <app-product-card [product]="p"></app-product-card>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && filteredProducts.length === 0">
+          <app-empty-state 
+            icon="fa-sliders" 
+            title="No Designer Pieces Match"
+            message="Adjust your search query or clear filters to view more of our authenticated collection."
+            buttonText="Reset All Filters"
+            (click)="clearFilters()">
+          </app-empty-state>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Offcanvas Filters Drawer -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="filtersOffcanvas" aria-labelledby="filtersOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title text-gold luxury-heading" id="filtersOffcanvasLabel">Filters</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <!-- Search Bar -->
+    <div class="mb-4">
+      <label class="form-label text-muted small text-uppercase fw-bold mb-2">Search Catalog</label>
+      <input type="text" class="form-control" placeholder="Search brands, items..." [(ngModel)]="searchQuery" (input)="applyFilters()">
+    </div>
+
+    <!-- Category Selection -->
+    <div class="mb-4">
+      <label class="form-label text-muted small text-uppercase fw-bold mb-2">Departments</label>
+      <div class="d-flex flex-column gap-2 overflow-auto" style="max-height: 180px;">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="categoryGroupMob" id="cat-all-mob" value="" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          <label class="form-check-label text-ivory" for="cat-all-mob">All Departments</label>
+        </div>
+        <div class="form-check" *ngFor="let cat of categories; let i = index">
+          <input class="form-check-input" type="radio" name="categoryGroupMob" [id]="'cat-mob-' + i" [value]="cat" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+          <label class="form-check-label text-ivory text-capitalize" [for]="'cat-mob-' + i">{{ cat.replace('-', ' ') }}</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Selection -->
+    <div class="mb-4">
+      <label class="form-label text-muted small text-uppercase fw-bold mb-2">Designer Brand</label>
+      <select class="form-select" [(ngModel)]="selectedBrand" (change)="applyFilters()">
+        <option value="">All Designers</option>
+        <option *ngFor="let b of brands" [value]="b">{{ b }}</option>
+      </select>
+    </div>
+
+    <!-- Condition Selection -->
+    <div class="mb-4">
+      <label class="form-label text-muted small text-uppercase fw-bold mb-2">Condition Grade</label>
+      <div class="d-flex flex-column gap-2">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="conditionGroupMob" id="cond-all-mob" value="" [(ngModel)]="selectedCondition" (change)="applyFilters()">
+          <label class="form-check-label text-ivory" for="cond-all-mob">All Grades</label>
+        </div>
+        <div class="form-check" *ngFor="let cond of conditions; let i = index">
+          <input class="form-check-input" type="radio" name="conditionGroupMob" [id]="'cond-mob-' + i" [value]="cond" [(ngModel)]="selectedCondition" (change)="applyFilters()">
+          <label class="form-check-label text-ivory" [for]="'cond-mob-' + i">{{ cond }}</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price Range Selection -->
+    <div class="mb-4">
+      <label class="form-label text-muted small text-uppercase fw-bold mb-2">Price Range ($)</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="number" class="form-control text-center p-2" placeholder="Min" [(ngModel)]="minPrice" (input)="applyFilters()">
+        <span class="text-muted">-</span>
+        <input type="number" class="form-control text-center p-2" placeholder="Max" [(ngModel)]="maxPrice" (input)="applyFilters()">
+      </div>
+    </div>
+
+    <!-- Clear / Apply Buttons -->
+    <div class="d-flex gap-2 mt-4">
+      <button class="btn btn-luxury-outline flex-grow-1" (click)="clearFilters()" data-bs-dismiss="offcanvas">Reset</button>
+      <button class="btn btn-luxury flex-grow-1" data-bs-dismiss="offcanvas">Apply</button>
+    </div>
+  </div>
+</div>

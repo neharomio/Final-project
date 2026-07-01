@@ -1,0 +1,105 @@
+<section class="auth-section py-5 d-flex align-items-center justify-content-center">
+  <div class="glow-orb auth-glow-1"></div>
+  <div class="glow-orb auth-glow-2"></div>
+
+  <div class="container position-relative z-2">
+    <div class="row justify-content-center">
+      <div class="col-lg-5 col-md-8">
+        <!-- Main Auth Container Card -->
+        <div class="glass-panel p-5 auth-card animate-fade-in-up">
+          
+          <!-- Tabs Selector -->
+          <div class="auth-tabs d-flex justify-content-center mb-5 position-relative">
+            <button 
+              type="button" 
+              class="btn auth-tab-btn" 
+              [class.active]="isLoginActive"
+              (click)="toggleForm(true)"
+            >
+              Sign In
+            </button>
+            <button 
+              type="button" 
+              class="btn auth-tab-btn" 
+              [class.active]="!isLoginActive"
+              (click)="toggleForm(false)"
+            >
+              Register
+            </button>
+            <div class="tab-slider" [class.slide-right]="!isLoginActive"></div>
+          </div>
+
+          <!-- Notification Alerts -->
+          <div class="alert alert-danger font-monospace small mb-4" role="alert" *ngIf="errorMessage">
+            <i class="fa fa-circle-exclamation me-2"></i>{{ errorMessage }}
+          </div>
+          <div class="alert alert-success font-monospace small mb-4" role="alert" *ngIf="successMessage">
+            <i class="fa fa-circle-check me-2"></i>{{ successMessage }}
+          </div>
+
+          <!-- SIGN IN FORM -->
+          <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" *ngIf="isLoginActive">
+            <div class="mb-4">
+              <label class="form-label text-muted small text-uppercase mb-2">Email Address</label>
+              <input type="email" class="form-control" placeholder="guest&#64;velvet.com" formControlName="email">
+              <span class="text-danger small mt-1 d-block" *ngIf="isInvalidLogin('email')">Please enter a valid email address.</span>
+            </div>
+
+            <div class="mb-5">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="form-label text-muted small text-uppercase mb-0">Password</label>
+                <a href="#" class="text-gold small text-decoration-none font-monospace" style="font-size: 0.75rem;">Forgot?</a>
+              </div>
+              <input type="password" class="form-control" placeholder="••••••••" formControlName="password">
+              <span class="text-danger small mt-1 d-block" *ngIf="isInvalidLogin('password')">Password is required (min 6 characters).</span>
+            </div>
+
+            <button type="submit" class="btn btn-luxury w-100 py-3 rounded-pill">
+              Sign In to Boutique
+            </button>
+            
+            <div class="hint-box mt-4 p-3 rounded text-center" style="background-color: rgba(212, 175, 55, 0.05); border: 1.5px dashed rgba(212, 175, 55, 0.2);">
+              <span class="text-gold font-monospace small d-block">
+                <i class="fa fa-circle-info me-1"></i>Guest Access: <strong>guest&#64;velvet.com</strong> / <strong>password</strong>
+              </span>
+            </div>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form [formGroup]="registerForm" (ngSubmit)="onRegisterSubmit()" *ngIf="!isLoginActive">
+            <div class="mb-4">
+              <label class="form-label text-muted small text-uppercase mb-2">Full Name</label>
+              <input type="text" class="form-control" placeholder="Evelyn Sinclair" formControlName="name">
+              <span class="text-danger small mt-1 d-block" *ngIf="isInvalidRegister('name')">Name is required (min 2 characters).</span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-muted small text-uppercase mb-2">Email Address</label>
+              <input type="email" class="form-control" placeholder="evelyn&#64;example.com" formControlName="email">
+              <span class="text-danger small mt-1 d-block" *ngIf="isInvalidRegister('email')">Please enter a valid email address.</span>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-muted small text-uppercase mb-2">Password</label>
+              <input type="password" class="form-control" placeholder="••••••••" formControlName="password">
+              <span class="text-danger small mt-1 d-block" *ngIf="isInvalidRegister('password')">Password must be at least 6 characters.</span>
+            </div>
+
+            <div class="mb-5">
+              <label class="form-label text-muted small text-uppercase mb-2">Confirm Password</label>
+              <input type="password" class="form-control" placeholder="••••••••" formControlName="confirmPassword">
+              <span class="text-danger small mt-1 d-block" *ngIf="registerForm.hasError('mismatch') && (registerForm.get('confirmPassword')?.touched || registerForm.get('confirmPassword')?.dirty)">
+                Passwords do not match.
+              </span>
+            </div>
+
+            <button type="submit" class="btn btn-luxury w-100 py-3 rounded-pill">
+              Create Account
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

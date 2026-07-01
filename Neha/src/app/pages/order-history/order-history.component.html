@@ -1,0 +1,143 @@
+<section class="orders-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/profile" class="text-gold">Profile</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Order History</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="My Purchases" 
+      heading="Archived Transactions"
+      description="Track the shipping progress and verification history of your couture collections.">
+    </app-section-header>
+
+    <!-- Orders Loop -->
+    <div class="orders-list d-flex flex-column gap-5" *ngIf="!isLoading && orders.length > 0">
+      <div class="glass-panel p-4 order-item-card animate-fade-in-up" *ngFor="let order of orders">
+        <!-- Order Header Details -->
+        <div class="order-card-header d-flex flex-wrap align-items-center justify-content-between mb-4 pb-3 border-bottom border-secondary border-opacity-10">
+          <div class="d-flex flex-wrap gap-4">
+            <div>
+              <span class="text-muted small d-block mb-1 text-uppercase font-monospace">Order Reference</span>
+              <span class="text-gold font-monospace fw-bold">{{ order.id }}</span>
+            </div>
+            <div>
+              <span class="text-muted small d-block mb-1 text-uppercase font-monospace">Order Date</span>
+              <span class="text-ivory">{{ order.date | date:'longDate' }}</span>
+            </div>
+            <div>
+              <span class="text-muted small d-block mb-1 text-uppercase font-monospace">Settlement</span>
+              <span class="text-ivory">{{ order.paymentMethod }}</span>
+            </div>
+          </div>
+          <div class="text-md-end mt-3 mt-md-0">
+            <span class="text-muted small d-block mb-1 text-uppercase font-monospace">Total Amount</span>
+            <span class="text-gold font-monospace h5 mb-0 fw-bold">{{ order.total | currency }}</span>
+          </div>
+        </div>
+
+        <!-- Order details grids -->
+        <div class="row g-4">
+          <!-- Left Sub-column: Purchased Items list -->
+          <div class="col-lg-7 border-lg-end border-secondary border-opacity-10">
+            <h4 class="h6 text-gold mb-3 text-uppercase font-monospace tracking-wider">Purchased Items</h4>
+            
+            <div class="d-flex flex-column gap-3">
+              <div class="d-flex align-items-center justify-content-between p-2 rounded bg-white bg-opacity-5" *ngFor="let item of order.items">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="order-item-img-frame flex-shrink-0">
+                    <img [src]="item.product.thumbnail" [alt]="item.product.title" class="order-item-img">
+                  </div>
+                  <div>
+                    <h5 class="h6 text-ivory mb-0" style="font-size: 0.85rem;">{{ item.product.title }}</h5>
+                    <span class="text-gold font-monospace" style="font-size: 0.75rem;">
+                      {{ item.product.brand }} &bull; Qty: {{ item.quantity }}
+                    </span>
+                  </div>
+                </div>
+                <span class="font-monospace text-muted small me-2">{{ (item.product.price * item.quantity) | currency }}</span>
+              </div>
+            </div>
+
+            <!-- Shipping address card info -->
+            <div class="mt-4 p-3 rounded bg-white bg-opacity-5 border border-secondary border-opacity-10">
+              <span class="text-muted small d-block mb-1 text-uppercase font-monospace">Boutique Shipping Destination</span>
+              <span class="text-ivory small">{{ order.shippingAddress.address }}, {{ order.shippingAddress.city }}, {{ order.shippingAddress.postalCode }}, {{ order.shippingAddress.country }}</span>
+            </div>
+          </div>
+
+          <!-- Right Sub-column: Vertical timeline -->
+          <div class="col-lg-5 ps-lg-4">
+            <h4 class="h6 text-gold mb-4 text-uppercase font-monospace tracking-wider">Verification & Shipping Timeline</h4>
+            
+            <div class="vertical-timeline position-relative">
+              <!-- Line running in background -->
+              <div class="timeline-trail position-absolute"></div>
+              
+              <!-- Placed step -->
+              <div class="timeline-step d-flex gap-3 mb-4" [class]="getStepClass(order.status, 1) || 'completed'">
+                <div class="step-circle rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-check"></i>
+                </div>
+                <div>
+                  <h5 class="h6 text-ivory mb-1">Couture Request Received</h5>
+                  <p class="text-muted mb-0 small">Order successfully logged. Funds secured via secure deposit escrow.</p>
+                </div>
+              </div>
+
+              <!-- Processing step -->
+              <div class="timeline-step d-flex gap-3 mb-4" [class]="getStepClass(order.status, 2) || (order.status.toLowerCase() === 'placed' ? '' : 'completed')">
+                <div class="step-circle rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa-solid fa-microscope" *ngIf="order.status.toLowerCase() === 'placed'"></i>
+                  <i class="fa fa-check" *ngIf="order.status.toLowerCase() !== 'placed'"></i>
+                </div>
+                <div>
+                  <h5 class="h6 text-ivory mb-1">Master Authentication Process</h5>
+                  <p class="text-muted mb-0 small">Independent structural check and seal generation by authenticators.</p>
+                </div>
+              </div>
+
+              <!-- Shipped step -->
+              <div class="timeline-step d-flex gap-3 mb-4" [class]="getStepClass(order.status, 3)">
+                <div class="step-circle rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-truck-fast"></i>
+                </div>
+                <div>
+                  <h5 class="h6 text-ivory mb-1">Boutique Dispatch</h5>
+                  <p class="text-muted mb-0 small">Handed over to priority dispatch partners. Fully insured package.</p>
+                </div>
+              </div>
+
+              <!-- Delivered step -->
+              <div class="timeline-step d-flex gap-3" [class]="getStepClass(order.status, 4)">
+                <div class="step-circle rounded-circle d-flex align-items-center justify-content-center flex-shrink-0">
+                  <i class="fa fa-box-open"></i>
+                </div>
+                <div>
+                  <h5 class="h6 text-ivory mb-1">Boutique Handover</h5>
+                  <p class="text-muted mb-0 small">Successfully signature confirmed and placed into client collections.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && orders.length === 0">
+      <app-empty-state
+        icon="fa-clock-rotate-left"
+        title="No Transactions Logged"
+        message="You haven't made any purchases yet."
+        buttonText="Explore Couture Catalog"
+        buttonLink="/shop"
+      >
+      </app-empty-state>
+    </div>
+  </div>
+</section>

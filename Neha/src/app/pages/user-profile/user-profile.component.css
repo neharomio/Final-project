@@ -1,0 +1,34 @@
+.profile-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* User Avatar circle */
+.user-avatar {
+  width: 90px;
+  height: 90px;
+  background: var(--gold-gradient);
+  font-size: 2.2rem;
+  letter-spacing: 0.05em;
+  box-shadow: var(--gold-glow);
+}
+
+/* Secondary Navigation lists */
+.nav-link-luxury {
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 0.95rem;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-link-luxury:hover {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  color: var(--gold);
+}
+
+/* Table detail lists spacing */
+.recent-orders-list .bg-white {
+  border: 1px solid var(--glass-border);
+}

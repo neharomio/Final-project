@@ -1,0 +1,193 @@
+.luxury-navbar {
+  background: rgba(5, 5, 5, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.25rem 0;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 1030;
+}
+
+.luxury-navbar.scrolled {
+  background: rgba(5, 5, 5, 0.95);
+  padding: 0.8rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  border-bottom-color: rgba(212, 175, 55, 0.15);
+}
+
+/* Logo */
+.luxury-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-size: 1.4rem;
+  color: var(--ivory) !important;
+}
+
+/* Nav Links */
+.luxury-navbar .nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-gray);
+  padding: 0.5rem 1.2rem !important;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.luxury-navbar .nav-link:hover {
+  color: var(--ivory);
+}
+
+.luxury-navbar .nav-link.active {
+  color: var(--gold) !important;
+}
+
+.luxury-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1.5px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--gold);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.luxury-navbar .nav-link.active::after,
+.luxury-navbar .nav-link:hover::after {
+  width: 50%;
+}
+
+/* Action Icons */
+.action-icon-link {
+  color: var(--ivory);
+  font-size: 1.2rem;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon-link:hover {
+  color: var(--gold);
+  transform: scale(1.1);
+}
+
+/* Count Badges */
+.badge-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--gold-gradient);
+  color: var(--primary-black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* Profile button */
+.btn-profile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--ivory);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-profile:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.btn-profile::after {
+  display: none;
+}
+
+/* Sign In Button */
+.btn-luxury-login {
+  background: var(--gold-gradient);
+  color: var(--primary-black) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.55rem 1.4rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-luxury-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Dropdown Menu Overrides */
+.dropdown-menu-dark {
+  background-color: var(--soft-black) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  padding: 0.5rem 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  margin-top: 10px !important;
+}
+
+.dropdown-item {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  font-family: 'Inter', sans-serif;
+  color: var(--ivory) !important;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(212, 175, 55, 0.15) !important;
+  color: var(--gold) !important;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: rgba(220, 53, 69, 0.15) !important;
+  color: #ff4d4d !important;
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 991.98px) {
+  .luxury-navbar {
+    background: rgba(5, 5, 5, 0.95);
+    padding: 1rem 0;
+  }
+  
+  .navbar-collapse {
+    background: var(--primary-black);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    margin-top: 1rem;
+    box-shadow: var(--luxury-shadow);
+  }
+  
+  .luxury-navbar .nav-link::after {
+    display: none;
+  }
+  
+  .actions-container {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 1.5rem;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}

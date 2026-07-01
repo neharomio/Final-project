@@ -1,0 +1,73 @@
+<div class="card product-card position-relative animate-fade-in-up h-100">
+  <!-- Wishlist Heart Button -->
+  <button 
+    class="btn-wishlist position-absolute" 
+    [class.active]="isInWishlist()"
+    [class.animate-heart]="wishlistAnimationState"
+    (click)="toggleWishlist($event)"
+    aria-label="Toggle Wishlist"
+  >
+    <i class="fa" [class.fa-heart]="isInWishlist()" [class.fa-regular]="!isInWishlist()" [class.fa-solid]="isInWishlist()"></i>
+  </button>
+
+  <!-- Condition / Authenticity Badges -->
+  <div class="card-badges position-absolute">
+    <span class="badge-luxury mb-1 d-inline-block">{{ product.condition || 'Pristine' }}</span>
+    <span class="badge-verified d-inline-block ms-1"><i class="fa fa-shield-halved me-1"></i>Verified</span>
+  </div>
+
+  <!-- Image Container with Zoom -->
+  <div class="product-img-container" [routerLink]="['/product', product.id]">
+    <img 
+      [src]="product.thumbnail" 
+      [alt]="product.title" 
+      class="product-image"
+      loading="lazy"
+    >
+    <div class="image-overlay">
+      <span class="btn-quick-view"><i class="fa fa-eye me-2"></i>View Details</span>
+    </div>
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body d-flex flex-column p-4">
+    <!-- Category & Brand -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="text-uppercase text-gold" style="font-size: 0.75rem; letter-spacing: 0.15em; font-family: 'Inter', sans-serif; font-weight: 600;">
+        {{ product.brand }}
+      </span>
+      <span class="text-muted text-capitalize" style="font-size: 0.75rem;">
+        {{ product.category.replace('-', ' ') }}
+      </span>
+    </div>
+
+    <!-- Product Title -->
+    <h3 class="product-title h6 text-ivory mb-2" [routerLink]="['/product', product.id]">
+      {{ product.title }}
+    </h3>
+
+    <!-- Ratings -->
+    <div class="d-flex align-items-center mb-3">
+      <div class="stars text-gold me-2" style="font-size: 0.75rem;">
+        <i class="fa fa-star" *ngFor="let s of [1,2,3,4,5]; let i = index" [class.text-gold]="i < Math.floor(product.rating)" [class.opacity-25]="i >= Math.floor(product.rating)"></i>
+      </div>
+      <span class="text-muted" style="font-size: 0.75rem;">({{ product.rating.toFixed(1) }})</span>
+    </div>
+
+    <!-- Price and Add to Cart -->
+    <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+      <div class="price-block">
+        <span class="currency text-gold fw-medium" style="font-size: 0.85rem;">$</span>
+        <span class="price text-ivory h5 mb-0 fw-semibold" style="letter-spacing: -0.02em;">{{ product.price | number:'1.0-0' }}</span>
+      </div>
+      
+      <button 
+        class="btn btn-luxury-cart"
+        (click)="addToCart($event)"
+        [disabled]="product.stock === 0"
+      >
+        <i class="fa fa-shopping-bag me-1"></i> Add
+      </button>
+    </div>
+  </div>
+</div>

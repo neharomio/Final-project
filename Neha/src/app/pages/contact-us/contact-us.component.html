@@ -1,0 +1,142 @@
+<section class="contact-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="Concierge" 
+      heading="Boutique Support Care"
+      description="Connect directly with our client care team or request custom authentication advice."
+      *ngIf="!isSubmitted"
+    ></app-section-header>
+
+    <!-- Split content -->
+    <div class="row g-5" *ngIf="!isSubmitted">
+      <!-- Left Column: Showroom details & Map -->
+      <div class="col-lg-5">
+        <div class="glass-panel p-4 mb-4">
+          <h3 class="h5 text-gold mb-4 luxury-heading">Direct Channels</h3>
+          
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="d-flex align-items-start gap-3">
+              <i class="fa fa-envelope text-gold mt-1"></i>
+              <div>
+                <span class="text-muted small d-block mb-1 font-monospace">Boutique Email</span>
+                <a href="mailto:concierge&#64;velvetcouture.com" class="text-ivory text-decoration-none">concierge&#64;velvetcouture.com</a>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3">
+              <i class="fa fa-phone text-gold mt-1"></i>
+              <div>
+                <span class="text-muted small d-block mb-1 font-monospace">Direct Line</span>
+                <span class="text-ivory">+1 (800) 555-VC-CARE</span>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3">
+              <i class="fa fa-clock text-gold mt-1"></i>
+              <div>
+                <span class="text-muted small d-block mb-1 font-monospace">Client Hours</span>
+                <span class="text-ivory">Mon &mdash; Fri: 9:00 AM &mdash; 6:00 PM EST</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="alert alert-gold mb-0 small" role="alert">
+            <i class="fa fa-circle-question me-2"></i>Our typical response window is under 4 hours during support schedules.
+          </div>
+        </div>
+
+        <!-- Map Placeholder Card -->
+        <div class="glass-panel p-3 text-center position-relative overflow-hidden" style="height: 200px;">
+          <div class="map-grid-layer w-100 h-100 d-flex flex-column align-items-center justify-content-center border border-secondary border-opacity-10 rounded">
+            <i class="fa-solid fa-map-location-dot fa-2x text-gold mb-2 opacity-50"></i>
+            <span class="text-ivory small mb-1">NYC Showroom Studio</span>
+            <span class="text-muted" style="font-size: 0.75rem;">Fifth Avenue, Manhattan, NY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Form -->
+      <div class="col-lg-7">
+        <div class="glass-panel p-4">
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <h3 class="h5 text-gold mb-4 luxury-heading">Submit Inquiry</h3>
+            
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Your Name</label>
+                <input type="text" class="form-control" placeholder="Evelyn Sinclair" formControlName="name">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('name')">Name is required.</span>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label text-muted small text-uppercase mb-2">Email Address</label>
+                <input type="email" class="form-control" placeholder="evelyn&#64;example.com" formControlName="email">
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('email')">Please enter a valid email.</span>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted small text-uppercase mb-2">Inquiry Subject</label>
+                <select class="form-select" formControlName="subject">
+                  <option value="">Select Topic</option>
+                  <option *ngFor="let sub of subjects" [value]="sub.value">{{ sub.label }}</option>
+                </select>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('subject')">Please select a subject topic.</span>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label text-muted small text-uppercase mb-2">Inquiry Message</label>
+                <textarea class="form-control" rows="5" placeholder="Detail your support questions, authentication request details, or serial code verifications..." formControlName="message"></textarea>
+                <span class="text-danger small mt-1 d-block" *ngIf="isInvalid('message')">Message is required (min 15 characters).</span>
+              </div>
+            </div>
+
+            <!-- Submit button -->
+            <button 
+              type="submit" 
+              class="btn btn-luxury w-100 py-3 rounded-pill"
+              [disabled]="isSubmitting"
+            >
+              <span *ngIf="!isSubmitting">Dispatch Concierge Request</span>
+              <span *ngIf="isSubmitting"><i class="fa fa-spinner fa-spin me-2"></i>Sending...</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success View -->
+    <div class="row justify-content-center mt-5" *ngIf="isSubmitted">
+      <div class="col-lg-7">
+        <div class="glass-panel p-5 text-center order-complete-panel position-relative overflow-hidden">
+          <div class="completion-shine"></div>
+          
+          <div class="order-complete-icon rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 bg-warning bg-opacity-10 border border-warning" style="width: 80px; height: 80px;">
+            <i class="fa fa-circle-check fa-2x text-gold"></i>
+          </div>
+
+          <h2 class="display-6 text-gold mb-3 luxury-heading">Ticket Dispatched</h2>
+          <p class="text-muted mb-4">Your boutique support request has been registered. An advisor will contact you shortly.</p>
+
+          <div class="p-4 bg-white bg-opacity-5 rounded-3 mb-4 text-start font-monospace" style="font-size: 0.85rem;">
+            <p class="text-muted mb-2"><strong class="text-ivory">Ticket Reference:</strong> VC-CARE-{{ Math.floor(Math.random() * 90000) + 10000 }}</p>
+            <p class="text-muted mb-2"><strong class="text-ivory">Status:</strong> Logged & Queued for Priority Reply</p>
+            <p class="text-muted mb-0"><strong class="text-ivory">Response Window:</strong> Next 4 Hours</p>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <button (click)="resetForm()" class="btn btn-luxury px-4">Submit Another Ticket</button>
+            <a routerLink="/" class="btn btn-luxury-outline px-4">Return Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+<footer class="luxury-footer pt-5 pb-4 border-top border-secondary border-opacity-10">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <!-- Brand Info -->
+      <div class="col-lg-4 col-md-6">
+        <h3 class="footer-logo mb-3">VELVET <span class="text-gold">COUTURE</span></h3>
+        <p class="text-muted mb-4" style="font-size: 0.9rem; line-height: 1.6; max-width: 320px;">
+          A curated marketplace for authentication-guaranteed luxury fashion resale. Giving high-end designer pieces a sustainable second life.
+        </p>
+        <div class="social-links d-flex gap-3">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h4 class="footer-title text-gold mb-3">Explore</h4>
+        <ul class="list-unstyled footer-links">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/shop">Shop Collection</a></li>
+          <li><a routerLink="/brands">Designer Brands</a></li>
+          <li><a routerLink="/sell-item">Sell an Item</a></li>
+          <li><a routerLink="/about">Our Story</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Care -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h4 class="footer-title text-gold mb-3">Services</h4>
+        <ul class="list-unstyled footer-links">
+          <li><a routerLink="/authentication">Authentication Info</a></li>
+          <li><a routerLink="/contact">Contact Support</a></li>
+          <li><a routerLink="/about">Sustainability</a></li>
+          <li><a routerLink="/orders">Track Order</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter & Contact -->
+      <div class="col-lg-4 col-md-6">
+        <h4 class="footer-title text-gold mb-3">Newsletter</h4>
+        <p class="text-muted mb-3" style="font-size: 0.85rem;">
+          Subscribe to receive curation updates, member collection releases, and luxury resale insights.
+        </p>
+        
+        <form (ngSubmit)="subscribeNewsletter()" class="mb-4">
+          <div class="input-group">
+            <input 
+              type="email" 
+              name="email"
+              [(ngModel)]="email"
+              class="form-control newsletter-input" 
+              placeholder="Your email address" 
+              required
+              aria-label="Your email address"
+            >
+            <button class="btn btn-luxury-newsletter" type="submit">
+              Subscribe
+            </button>
+          </div>
+          <span *ngIf="subscribed" class="text-gold d-block mt-2 font-monospace" style="font-size: 0.75rem;">
+            <i class="fa fa-circle-check me-1"></i>Subscription Successful. Welcome!
+          </span>
+        </form>
+
+        <div class="contact-details" style="font-size: 0.85rem;">
+          <p class="text-muted mb-1"><i class="fa fa-envelope text-gold me-2"></i>concierge&#64;velvetcouture.com</p>
+          <p class="text-muted mb-0"><i class="fa fa-phone text-gold me-2"></i>+1 555-VELVET</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="border-top border-secondary border-opacity-10 pt-4 text-center">
+      <p class="text-muted mb-0" style="font-size: 0.8rem; letter-spacing: 0.05em;">
+        &copy; 2026 Velvet Couture. All rights reserved. Created with luxury in mind.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,61 @@
+<section class="about-section py-5">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-gold">Home</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">About Us</li>
+      </ol>
+    </nav>
+
+    <app-section-header 
+      eyebrow="Our Legacy" 
+      heading="The Velvet Story"
+      description="Bridging high-fashion heritage with sustainability through circular luxury reselling."
+    ></app-section-header>
+
+    <!-- Split Intro -->
+    <div class="row g-5 align-items-center mb-5 pb-4">
+      <div class="col-lg-6">
+        <h2 class="h3 text-ivory mb-3 font-serif">Preserving Fashion History</h2>
+        <p class="text-muted mb-4" style="line-height: 1.7; font-size: 0.95rem;">
+          Velvet Couture was founded under a simple directive: luxury should be eternal. High-fashion houses craft pieces built to outlast seasons, designed with fabrics and hardware that gain character over time.
+        </p>
+        <p class="text-muted mb-0" style="line-height: 1.7; font-size: 0.95rem;">
+          By introducing an authenticated circular marketplace, we enable luxury collectors to safely trade, consign, and acquire authentic pre-owned pieces, reducing environmental impacts while keeping masterworks in circulation.
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="glass-panel p-5 border border-secondary border-opacity-10 quote-panel text-center">
+          <i class="fa fa-quote-left fa-2x text-gold mb-3 opacity-20"></i>
+          <p class="text-gold font-serif h5 mb-3" style="line-height: 1.6;">"True luxury is not about buying new items constantly. It is about appreciating timeless pieces that tell a story."</p>
+          <span class="text-muted font-monospace small text-uppercase">&mdash; Evelyn Sinclair, Curator-in-Chief</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sustainability Metrics -->
+    <div class="row g-4 mb-5 justify-content-center text-center">
+      <div class="col-md-4" *ngFor="let m of metrics">
+        <div class="glass-panel p-4 h-100 metric-card border border-secondary border-opacity-10">
+          <span class="display-5 text-transparent-gold font-monospace fw-bold d-block mb-2">{{ m.value }}</span>
+          <h3 class="h6 text-ivory mb-2 font-serif text-uppercase tracking-wider">{{ m.label }}</h3>
+          <p class="text-muted small mb-0">{{ m.desc }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Values Pillars -->
+    <div class="row g-4 pt-5 border-top border-secondary border-opacity-10 justify-content-center">
+      <div class="col-md-4" *ngFor="let p of pillars">
+        <div class="text-center p-4">
+          <div class="pillar-icon-wrapper rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
+            <i class="fa" [class]="p.icon"></i>
+          </div>
+          <h4 class="h6 text-ivory mb-2 font-serif text-uppercase tracking-wider">{{ p.title }}</h4>
+          <p class="text-muted small mb-0" style="line-height: 1.6;">{{ p.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

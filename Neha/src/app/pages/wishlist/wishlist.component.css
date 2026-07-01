@@ -1,0 +1,34 @@
+.wishlist-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Wishlist card animation and spacing */
+.wishlist-card-wrapper {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.wishlist-card-wrapper .btn-link {
+  transition: all 0.3s ease;
+}
+
+.wishlist-card-wrapper .btn-link:hover {
+  color: var(--ivory) !important;
+}

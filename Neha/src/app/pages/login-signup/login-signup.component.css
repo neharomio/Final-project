@@ -1,0 +1,70 @@
+.auth-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 90vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-glow-1 {
+  top: -50px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+}
+
+.auth-glow-2 {
+  bottom: -50px;
+  left: -50px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+}
+
+.auth-card {
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Tabs Selection Control */
+.auth-tabs {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.04);
+}
+
+.auth-tab-btn {
+  flex-grow: 1;
+  background: none;
+  border: none;
+  color: var(--muted-gray);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.8rem 0;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.auth-tab-btn:hover {
+  color: var(--ivory);
+}
+
+.auth-tab-btn.active {
+  color: var(--gold);
+}
+
+.tab-slider {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50%;
+  height: 2px;
+  background: var(--gold-gradient);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 11;
+}
+
+.tab-slider.slide-right {
+  transform: translateX(100%);
+}
+
+/* Hints layout */
+.hint-box {
+  font-size: 0.8rem;
+}

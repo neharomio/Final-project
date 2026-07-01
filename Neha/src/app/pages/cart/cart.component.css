@@ -1,0 +1,85 @@
+.cart-section {
+  background-color: var(--primary-black);
+  color: var(--ivory);
+  min-height: 100vh;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--muted-gray);
+  content: "/";
+}
+
+.breadcrumb-item a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ivory) !important;
+}
+
+/* Cart Item Card */
+.cart-item-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cart-item-img-frame {
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background-color: rgba(255, 255, 255, 0.01);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cart-item-meta a:hover {
+  color: var(--gold) !important;
+}
+
+/* Qty Controls */
+.btn-qty-sm {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.btn-qty-sm:hover {
+  color: var(--gold) !important;
+}
+
+/* Trash Icon styling */
+.btn-remove-item {
+  font-size: 1.05rem;
+  transition: color 0.3s ease;
+}
+
+.btn-remove-item:hover {
+  color: #ea8685 !important;
+}
+
+/* Promo Box input overrides */
+.promo-input {
+  border-radius: 8px 0 0 8px !important;
+}
+
+.promo-input:disabled {
+  background-color: rgba(255, 255, 255, 0.01) !important;
+  color: var(--muted-gray) !important;
+  border-color: var(--glass-border) !important;
+}
